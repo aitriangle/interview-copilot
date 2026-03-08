@@ -288,6 +288,10 @@ function SetupStep({
         <p className="text-xs text-gray-400 dark:text-gray-600 mb-2">Type any role or select from the list below</p>
         <div ref={wrapperRef} className="relative">
           <div
+            role="combobox"
+            aria-expanded={open}
+            aria-haspopup="listbox"
+            aria-owns="role-listbox"
             className={`flex items-center gap-2 rounded-xl border-2 px-4 py-3 bg-white dark:bg-gray-900 transition-colors ${
               open ? "border-blue-500" : "border-gray-200 dark:border-gray-700"
             }`}
@@ -301,7 +305,6 @@ function SetupStep({
               placeholder="e.g. Senior Data Engineer"
               className="flex-1 bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 focus:outline-none"
               aria-autocomplete="list"
-              aria-expanded={open}
             />
             <button
               type="button"
