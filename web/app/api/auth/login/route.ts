@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
             token_type: "bearer",
             user: { id: user.id, email: user.email, name: user.name }
         });
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }

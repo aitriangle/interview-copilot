@@ -45,14 +45,21 @@ const STORIES_SYSTEM = `You are a career coach specialising in interview prepara
 From the CV text provided, identify 5–10 significant achievements and write them as STAR interview stories.
 Return each story with sections for Situation, Task, Action, Result, and Metrics.`;
 
-function profileToText(profile: any): string {
+interface ProfileData {
+    personal?: { name?: string; title?: string };
+    summary?: string;
+    skills?: Record<string, string[]>;
+    [key: string]: unknown;
+}
+
+function profileToText(profile: ProfileData): string {
     const parts = [];
     if (profile.personal?.name) parts.push(`Name: ${profile.personal.name}`);
     if (profile.personal?.title) parts.push(`Title: ${profile.personal.title}`);
     if (profile.summary) parts.push(`Summary: ${profile.summary}`);
     if (profile.skills) {
         parts.push("Skills:");
-        for (const [cat, items] of Object.entries<string[]>(profile.skills)) {
+        for (const [cat, items] of Object.entries(profile.skills)) {
             if (items.length) parts.push(`  - ${cat}: ${items.join(", ")}`);
         }
     }
@@ -73,7 +80,7 @@ export async function POST(req: NextRequest) {
 
         // AI EXtraction
         const profileJson = await callClaude(PROFILE_SYSTEM, `Extract the candidate profile from this CV:\n\n${cvText}`);
-        let profileData: any;
+        let profileData: ProfileData;
         try {
             profileData = JSON.parse(profileJson.replace(/^```(?:json)?\s*/, "").replace(/\s*```$/, ""));
         } catch {
@@ -112,7 +119,7 @@ export async function POST(req: NextRequest) {
             profile: profileData,
             stories: storiesMarkdown
         });
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }

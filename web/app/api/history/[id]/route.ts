@@ -8,7 +8,7 @@ export async function DELETE(
     try {
         await deleteCacheEntry(params.id);
         return new NextResponse(null, { status: 204 });
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }

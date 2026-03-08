@@ -151,8 +151,6 @@ export default function DashboardPage() {
   const readinessPct = Math.round((doneCount / checklist.length) * 100);
 
   const initials = user?.name ? getInitials(user.name) : "?";
-  const firstName = user?.name?.split(" ")[0] ?? "there";
-
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-6">
 

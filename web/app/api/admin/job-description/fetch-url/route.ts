@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
         const stored = await storeChunks(chunks);
 
         return NextResponse.json({ status: "success", text: jdText, chunks: stored });
-    } catch (error: any) {
-        return NextResponse.json({ status: "fetch_failed", detail: error.message });
+    } catch (error: unknown) {
+        return NextResponse.json({ status: "fetch_failed", detail: (error as Error).message });
     }
 }

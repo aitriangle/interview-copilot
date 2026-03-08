@@ -9,8 +9,8 @@ export async function GET(req: NextRequest) {
     try {
         const apps = await listApplications(user.id);
         return NextResponse.json(apps);
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }
 
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json();
         const app = await createApplication(user.id, body);
         return NextResponse.json(app, { status: 201 });
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }

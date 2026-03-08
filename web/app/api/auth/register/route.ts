@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createUser, getUserByEmail, verifyPassword, createToken } from "@/lib/server/db";
+import { createUser, getUserByEmail, createToken } from "@/lib/server/db";
 
 export async function POST(req: NextRequest) {
     try {
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
             token_type: "bearer",
             user: { id: user.id, email: user.email, name: user.name }
         }, { status: 201 });
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }

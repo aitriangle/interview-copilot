@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     if (!user) return NextResponse.json({ detail: "Unauthorized" }, { status: 401 });
 
     try {
-        const { text: question, provider, applicationId } = await req.json();
+        const { text: question, applicationId } = await req.json();
         if (!question) return NextResponse.json({ detail: "Question required" }, { status: 400 });
 
         // 1. LOOKUP CACHE
@@ -110,7 +110,7 @@ ${question}
             }
         });
 
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }

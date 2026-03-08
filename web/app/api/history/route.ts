@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAllCache } from "@/lib/server/rag";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
     try {
         const history = await getAllCache();
         return NextResponse.json(history);
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }

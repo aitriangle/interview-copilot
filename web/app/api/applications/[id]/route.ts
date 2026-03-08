@@ -13,8 +13,8 @@ export async function GET(
         const app = await getApplication(params.id, user.id);
         if (!app) return NextResponse.json({ detail: "Not found" }, { status: 404 });
         return NextResponse.json(app);
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }
 
@@ -30,8 +30,8 @@ export async function PUT(
         const app = await updateApplication(params.id, user.id, body);
         if (!app) return NextResponse.json({ detail: "Not found" }, { status: 404 });
         return NextResponse.json(app);
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }
 
@@ -45,7 +45,7 @@ export async function DELETE(
     try {
         await deleteApplication(params.id, user.id);
         return new NextResponse(null, { status: 204 });
-    } catch (error: any) {
-        return NextResponse.json({ detail: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        return NextResponse.json({ detail: (error as Error).message }, { status: 500 });
     }
 }
