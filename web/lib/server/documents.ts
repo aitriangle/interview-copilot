@@ -21,7 +21,7 @@ export async function extractText(
     if (ext === "pdf") {
         // Robust PDF import for Next.js serverless functions (handles both default and module exports)
         const pdfModule = await import("pdf-parse");
-        const pdfParse = (pdfModule.default || pdfModule) as (buffer: Buffer) => Promise<{ text: string }>;
+        const pdfParse = pdfModule as unknown as (buffer: Buffer) => Promise<{ text: string }>;
         const result = await pdfParse(buffer);
         return result.text;
     }
