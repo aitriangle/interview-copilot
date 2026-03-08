@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { deleteChunksBySource, isSourceIndexed } from "@/lib/server/rag";
 
+export const dynamic = "force-dynamic";
+
 const JD_SOURCE = "job_description";
 
 export async function GET(_req: NextRequest) {

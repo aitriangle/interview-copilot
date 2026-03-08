@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAuthUser } from "@/lib/server/auth-helper";
 import { getApplication, updateApplication, deleteApplication } from "@/lib/server/db";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(
     req: NextRequest,
     { params }: { params: { id: string } }

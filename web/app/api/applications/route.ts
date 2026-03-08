@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAuthUser } from "@/lib/server/auth-helper";
 import { listApplications, createApplication } from "@/lib/server/db";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(req: NextRequest) {
     const user = await getAuthUser(req);
     if (!user) return NextResponse.json({ detail: "Unauthorized" }, { status: 401 });
