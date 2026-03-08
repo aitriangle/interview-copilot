@@ -1,0 +1,10 @@
+# ─── Backend Connection ───────────────────────────────────────────────────────
+# WebSocket URL for the FastAPI backend
+NEXT_PUBLIC_WS_URL=ws://localhost:8000/ws
+
+# REST API URL for the FastAPI backend
+NEXT_PUBLIC_API_URL=http://localhost:8000
+
+# ─── App Config ───────────────────────────────────────────────────────────────
+NEXT_PUBLIC_APP_NAME=InterviewCopilot
+NEXT_PUBLIC_DEFAULT_LANGUAGE=en-US

@@ -1,0 +1,33 @@
+# Web framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+python-multipart>=0.0.20
+
+# Config & validation
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+
+# AI
+anthropic>=0.49.0
+
+# Vector DB (local embedded mode included)
+qdrant-client[local]>=1.13.0
+
+# Embeddings — local, no API key required
+fastembed>=0.3.6
+
+# Document processing
+pypdf>=5.1.0
+python-docx>=1.1.0
+tiktoken>=0.9.0
+
+# Authentication & database
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.0.0
+sqlalchemy[asyncio]>=2.0.0
+aiosqlite>=0.19.0
+email-validator>=2.1.0
+
+# Utilities
+aiofiles>=24.1.0
+httpx>=0.28.0

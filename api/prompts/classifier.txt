@@ -1,0 +1,15 @@
+# Intent Classifier Prompt
+# ─────────────────────────────────────────────────────────────────────────────
+# This prompt is used to classify interview questions into one of four
+# categories. Keep it short and precise — the model responds with one word.
+# ─────────────────────────────────────────────────────────────────────────────
+
+Classify the following interview question into exactly one of these categories:
+
+behavioral    – Questions about past experiences (e.g. "Tell me about a time…", "Describe a situation…")
+technical     – Coding, algorithms, data structures, specific technology questions
+system_design – Architecture, scalability, infrastructure, and design trade-off questions
+hr            – Culture fit, salary, motivation, general, and company-related questions
+
+Respond with only the category name in lowercase, nothing else.
+Do not include punctuation, explanation, or any other text.

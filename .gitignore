@@ -1,0 +1,59 @@
+# ─── Environment files ────────────────────────────────────────────────────────
+api/.env
+web/.env
+web/.env.local
+web/.env*.local
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+.Python
+
+# ─── Runtime data (user-specific, not for version control) ───────────────────
+api/data/app.db
+api/data/qdrant_db/
+api/data/backups/
+api/data/candidate_profile.json
+api/data/star_stories.md
+api/data/job_description.md
+
+# ─── Node / Next.js ───────────────────────────────────────────────────────────
+web/node_modules/
+web/.next/
+web/out/
+web/build/
+web/.pnp
+web/.pnp.js
+web/.yarn/install-state.gz
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Editor / OS ──────────────────────────────────────────────────────────────
+.DS_Store
+*.pem
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# ─── Testing ──────────────────────────────────────────────────────────────────
+web/coverage/
+.pytest_cache/
+.coverage
+htmlcov/
