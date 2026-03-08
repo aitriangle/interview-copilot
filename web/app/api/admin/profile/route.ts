@@ -1,0 +1,15 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSupabaseAdmin } from "@/lib/supabase";
+
+export async function GET(req: NextRequest) {
+    const db = getSupabaseAdmin();
+    const { data } = await db
+        .from("candidate_profile")
+        .select("profile, stories")
+        .maybeSingle();
+
+    return NextResponse.json({
+        profile: data?.profile ?? {},
+        stories: data?.stories ?? ""
+    });
+}

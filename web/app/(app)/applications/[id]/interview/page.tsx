@@ -8,7 +8,7 @@ import { QuestionPanel } from "@/components/QuestionPanel";
 import { AnswerPanel } from "@/components/AnswerPanel";
 import { MicButton } from "@/components/MicButton";
 import { ManualInput } from "@/components/ManualInput";
-import { useWebSocket } from "@/hooks/useWebSocket";
+import { useInterviewAPI } from "@/hooks/useInterviewAPI";
 import { useWebSpeechSTT } from "@/hooks/useWebSpeechSTT";
 import { useInterviewStore } from "@/stores/interview";
 import { getApplication, type Application } from "@/lib/api";
@@ -20,7 +20,7 @@ export default function InterviewPage() {
   const [splitPct, setSplitPct] = useState(40);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const { sendQuestion } = useWebSocket(id);
+  const { sendQuestion } = useInterviewAPI(id);
   const addQuestion = useInterviewStore((s) => s.addQuestion);
   const connectionStatus = useInterviewStore((s) => s.connectionStatus);
 

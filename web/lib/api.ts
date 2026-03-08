@@ -1,6 +1,6 @@
 import { getToken } from "./auth";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const BASE = "/api";
 
 export async function apiFetch<T>(
   path: string,
@@ -54,28 +54,28 @@ export const ApplicationStatus = {
 export type ApplicationStatusKey = keyof typeof ApplicationStatus;
 
 export const listApplications = () =>
-  apiFetch<Application[]>("/api/applications");
+  apiFetch<Application[]>("/applications");
 
 export const getApplication = (id: string) =>
-  apiFetch<Application>(`/api/applications/${id}`);
+  apiFetch<Application>(`/applications/${id}`);
 
 export const createApplication = (body: {
   company: string;
   role: string;
   status?: string;
-  job_description_text?: string;
-  interview_date?: string;
-  notes?: string;
-}) => apiFetch<Application>("/api/applications", { method: "POST", body: JSON.stringify(body) });
+  job_description_text?: string | null;
+  interview_date?: string | null;
+  notes?: string | null;
+}) => apiFetch<Application>("/applications", { method: "POST", body: JSON.stringify(body) });
 
 export const updateApplication = (
   id: string,
   body: Partial<Omit<Application, "id" | "user_id" | "created_at" | "updated_at">>
 ) =>
-  apiFetch<Application>(`/api/applications/${id}`, {
+  apiFetch<Application>(`/applications/${id}`, {
     method: "PUT",
     body: JSON.stringify(body),
   });
 
 export const deleteApplication = (id: string) =>
-  apiFetch<void>(`/api/applications/${id}`, { method: "DELETE" });
+  apiFetch<void>(`/applications/${id}`, { method: "DELETE" });
