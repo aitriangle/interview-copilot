@@ -340,9 +340,8 @@ export function InterviewLivePreview() {
               {Array.from({ length: STEPS }).map((_, i) => (
                 <div
                   key={i}
-                  className="w-1.5 h-1.5 rounded-full transition-colors duration-300"
+                  className={`w-1.5 h-1.5 rounded-full transition-colors duration-300${i !== step ? " bg-gray-300 dark:bg-gray-700" : ""}`}
                   style={{ background: i === step ? "#3b82f6" : undefined }}
-                  {...(i !== step ? { className: "w-1.5 h-1.5 rounded-full bg-gray-300 dark:bg-gray-700 transition-colors duration-300" } : {})}
                 />
               ))}
             </div>

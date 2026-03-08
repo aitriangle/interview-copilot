@@ -291,6 +291,7 @@ function SetupStep({
             role="combobox"
             aria-expanded={open}
             aria-haspopup="listbox"
+            aria-controls="role-listbox"
             aria-owns="role-listbox"
             className={`flex items-center gap-2 rounded-xl border-2 px-4 py-3 bg-white dark:bg-gray-900 transition-colors ${
               open ? "border-blue-500" : "border-gray-200 dark:border-gray-700"
@@ -320,6 +321,7 @@ function SetupStep({
 
           {open && filtered.length > 0 && (
             <ul
+              id="role-listbox"
               role="listbox"
               className="absolute z-20 w-full mt-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl overflow-y-auto max-h-52"
             >
